@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pflegegrad-Punkterechner 2027 (PNOG vom 18.12.2026) — Kinder (ADHS/Autismus) &amp; Angehörige</title>
+  <style>
+    :root {
+      --navy: #0f2744;
+      --blue: #1d5fa7;
+      --teal: #0d8a72;
+      --amber: #d97706;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --border: #dde3ec;
+      --text: #1a2433;
+      --muted: #5b6778;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #173d6b 100%);
+      color: #fff;
+      padding: 26px 20px;
+      border-bottom: 4px solid var(--amber);
+    }
+    .container { max-width: 940px; margin: 0 auto; padding: 0 16px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+    header p { font-size: 14px; color: #dbe7f5; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
+    @media (min-width: 860px) {
+      .grid { grid-template-columns: 1.35fr 0.95fr; align-items: start; }
+      .sticky-panel { position: sticky; top: 18px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 39, 68, 0.05);
+    }
+    .card h2 { font-size: 16.5px; color: var(--navy); margin-bottom: 6px; }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .profile-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .profile-btn {
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      text-align: left;
+    }
+    .profile-btn.active { border-color: var(--blue); background: #eef5ff; color: var(--blue); }
+    .profile-btn span { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .status-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+    .module-box { border-top: 1px solid var(--border); padding: 14px 0; }
+    .module-box:first-of-type { border-top: none; padding-top: 4px; }
+    .mod-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .mod-title { font-weight: 700; font-size: 14px; color: var(--navy); }
+    .mod-weight { font-size: 11.5px; font-weight: 700; color: var(--blue); background: #eef5ff; padding: 2px 8px; border-radius: 99px; }
+    .mod-hint { font-size: 12.3px; color: var(--muted); margin-bottom: 9px; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .result-hero { background: var(--navy); color: #fff; border-radius: 10px; padding: 18px; text-align: center; margin-bottom: 15px; }
+    .pg-number { font-size: 32px; font-weight: 900; color: #fde68a; line-height: 1.1; margin: 4px 0; }
+    .pts-line { font-size: 13px; color: #cbd9ec; }
+    .benefit-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+    .benefit-table td { padding: 8.5px 5px; border-bottom: 1px solid var(--border); }
+    .benefit-table td:last-child { text-align: right; font-weight: 700; color: var(--navy); }
+    .pnog-alert { background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 10px; padding: 13px; margin-top: 13px; }
+    .pnog-alert.muted-box { background: #fffbeb; border-color: #f59e0b; }
+    .pnog-alert h3 { font-size: 13.5px; color: #065f46; margin-bottom: 4px; }
+    .pnog-alert.muted-box h3 { color: #92400e; }
+    .pnog-alert p { font-size: 12.4px; color: #064e3b; margin-bottom: 8px; }
+    .pnog-alert.muted-box p { color: #78350f; }
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--teal); color: #fff;
+      font-weight: 700; font-size: 13.5px; padding: 11px 14px; border: none; border-radius: 8px;
+      cursor: pointer; text-decoration: none; margin-top: 8px;
+    }
+    .cta-btn.secondary { background: var(--blue); }
+    .cta-btn.upsell { background: #b45309; }
+    details.opt-box {
+      margin-top: 14px;
+      border-top: 1px dashed var(--border);
+      padding-top: 11px;
+      font-size: 12.5px;
+    }
+    details.opt-box summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+    
+    .gdpr-check { font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; margin-bottom: 6px; }
+    .disclaimer { max-width: 940px; margin: 22px auto 0; padding: 0 16px; font-size: 11.3px; color: var(--muted); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Freies Begleit-Werkzeug • Pflegeneuordnungsgesetz (PNOG: Bundestag 11.12.2026 / Bundesrat 18.12.2026)</div>
+      <h1>Interaktiver SGB-XI Pflegegrad-Punkterechner 2027 (Kinder ADHS/ASS &amp; Angehörige)</h1>
+<div style="background:#fef9c3;border:1px solid #ca8a04;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9rem;color:#422006;"><strong>Hinweis zur Orientierung:</strong> Dieser Rechner liefert eine unverbindliche <strong>Grob-Einschätzung</strong> auf Basis vereinfachter Modul-Auswahlen (die amtliche MD-Begutachtung bewertet alle 64 Einzelkriterien nach den Begutachtungs-Richtlinien inkl. altersabhängigem Vergleich). Beim <strong>Überbrückungsbetrag (§ 39 / § 39b SGB XI ab 01.01.2027, 3.539 €/Jahr)</strong> ist die häusliche Verhinderungspflege je nach Pflegegrad gedeckelt (PG 2: 1.100 €, PG 3: 1.650 €, PG 4: 2.375 €, PG 5: 3.000 €); der Restbetrag steht für Kurzzeitpflege/Akuthilfe zur Verfügung.</div>
+      <p>Sofort nutzbar ohne Registrierung: Berechnen Sie alle 6 Begutachtungsmodule nach Anlage 2 zu § 15 SGB XI — inklusive neuer PNOG-Rechtslage ab 01.01.2027 und direktem PDF-Druck für Ihren MD-Termin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <h2>1. Altersgruppe, Antragsstatus &amp; 6 Module wählen</h2>
+        <p class="sub">Bei Kindern &amp; Jugendlichen wird der <strong>altersuntypische personelle Mehrbedarf</strong> (Anleitung, Impulskontrolle, Deeskalation) gegenüber gesunden Gleichaltrigen bewertet.</p>
+
+        <div class="profile-toggle no-print">
+          <button type="button" id="btnChild" class="profile-btn active" onclick="setProfile('child')">
+            Unter 25 Jahren (Kinder &amp; Jugend)
+            <span>ADHS, Autismus, Entwicklungsstörung • Behält 42 €/Mon. Pflegebox 2027!</span>
+          </button>
+          <button type="button" id="btnAdult" class="profile-btn" onclick="setProfile('adult')">
+            Ab 25 Jahren (Erwachsene / Senioren)
+            <span>PNOG ab 01.01.2027: 393 € Quartalsbudget (PG 2–5), Wegfall 42-€-Pauschale</span>
+          </button>
+        </div>
+
+        <div class="status-row no-print">
+          <label for="antragStatus"><strong>Antragszeitpunkt (wichtig für PG 1):</strong></label>
+          <select id="antragStatus" onchange="recalc()" style="padding:5px 8px; border-radius:6px; border:1px solid var(--border); font-size:12.5px;">
+            <option value="new2027">Erstantrag / Einstufung ab 01.01.2027 (neues PNOG-Recht)</option>
+            <option value="bestand2026">Bereits Ende 2026 in Pflegegrad 1 eingestuft (Bestandsschutz bis 30.06.2028)</option>
+          </select>
+        </div>
+
+        <div class="module-box">
+          <div class="mod-header"><span class="mod-title">Modul 1: Mobilität</span><span class="mod-weight">10 % • <strong id="w1">2,5</strong> Pkt.</span></div>
+          <p class="mod-hint">Positionswechsel, Treppensteigen, motorische Unruhe, Koordinationsprobleme.</p>
+          <input type="range" id="m1" min="0" max="4" step="1" value="1" oninput="recalc()" />
+          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+        </div>
+
+        <div class="module-box">
+          <div class="mod-header"><span class="mod-title">Modul 2: Kognitive &amp; kommunikative Fähigkeiten</span><span class="mod-weight">M2/M3 Max 15 % • <strong id="w2">7,5</strong> Pkt.</span></div>
+          <p class="mod-hint">Gefahren im Alltag/Straßenverkehr erkennen, mehrschrittige Handlungen planen, Reize filtern.</p>
+          <input type="range" id="m2" min="0" max="4" step="1" value="2" oninput="recalc()" />
+          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+        </div>
+
+        <div class="module-box">
+          <div class="mod-header"><span class="mod-title">Modul 3: Verhaltensweisen &amp; psychische Problemlagen</span><span class="mod-weight">Kernmodul ADHS/ASS • <strong id="w3">15,0</strong> Pkt.</span></div>
+          <p class="mod-hint">Nächtliche Unruhe, Meltdowns/Overloads, Abwehr beim Zähneputzen/Waschen, Übergangsängste, Impulsdurchbrüche.</p>
+          <input type="range" id="m3" min="0" max="4" step="1" value="4" oninput="recalc()" />
+          <div class="scale-labels"><span>0 Selten/Nie</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Häufig</span><span>4 Täglich</span></div>
+        </div>
+
+        <div class="module-box">
+          <div class="mod-header"><span class="mod-title">Modul 4: Selbstversorgung</span><span class="mod-weight">40 % • <strong id="w4">20,0</strong> Pkt.</span></div>
+          <p class="mod-hint">Ständige Einzelschritt-Anleitung beim Waschen, Ankleiden, Essen/Trinken (selektives Essverhalten), WC-Hygiene.</p>
+          <input type="range" id="m4" min="0" max="4" step="1" value="2" oninput="recalc()" />
+          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+        </div>
+
+        <div class="module-box">
+          <div class="mod-header"><span class="mod-title">Modul 5: Krankheits- &amp; therapiebedingte Anforderungen</span><span class="mod-weight">20 % • <strong id="w5">10,0</strong> Pkt.</span></div>
+          <p class="mod-hint">Fahrten &amp; Begleitung zu Ergotherapie, Logopädie, Autismus-Zentrum, KJP sowie Medikamentengabe.</p>
+          <input type="range" id="m5" min="0" max="4" step="1" value="2" oninput="recalc()" />
+          <div class="scale-labels"><span>0 Keine</span><span>1 Gering</span><span>2 Mehrmals/Wo.</span><span>3 Täglich</span><span>4 Intensiv</span></div>
+        </div>
+
+        <div class="module-box">
+          <div class="mod-header"><span class="mod-title">Modul 6: Gestaltung des Alltagslebens &amp; soziale Kontakte</span><span class="mod-weight">15 % • <strong id="w6">11,25</strong> Pkt.</span></div>
+          <p class="mod-hint">Elterliche Tagesstrukturierung, Schutz vor sensorischer Überlastung, Begleitung sozialer Konflikte.</p>
+          <input type="range" id="m6" min="0" max="4" step="1" value="3" oninput="recalc()" />
+          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+        </div>
+      </section>
+
+      <aside class="card sticky-panel">
+        <div class="result-hero">
+          <div class="pts-line">Gewichtetes Gesamtergebnis (§ 15 SGB XI)</div>
+          <div class="pg-number" id="pgTitle">Pflegegrad 3</div>
+          <div class="pts-line"><strong id="totalPts">58,75</strong> von 100 Punkten <span id="nextThreshold">(ab 70,0 Pkt. = PG 4)</span></div>
+        </div>
+
+        <h2>2. Gesetzliche Ansprüche ab 01.01.2027 (PNOG)</h2>
+        <table class="benefit-table">
+          <tbody>
+            <tr><td>Pflegegeld (§ 37 SGB XI, steuerfrei)</td><td id="valPflegegeld">599,00 € / Monat</td></tr>
+            <tr><td>Entlastungsbudget (§ 45b SGB XI neu)</td><td id="valEntlastung">393,00 € / Quartal</td></tr>
+            <tr><td>Überbrückungsbetrag (§ 39 / § 39b SGB XI, ab 2027)</td><td id="valJahresbetrag">3.539,00 € / Jahr</td></tr>
+            <tr><td>Pflegehilfsmittel (§ 40 Abs. 1/2 SGB XI)</td><td id="valPflegeboxRow">42,00 € / Monat</td></tr>
+            <tr><td><strong>Gesamtwert pro Kalenderjahr</strong></td><td id="valYearlyTotal"><strong>12.803,00 € / Jahr</strong></td></tr>
+          </tbody>
+        </table>
+
+        <!-- 100% UNGATED INSTANT PDF DOWNLOAD (KDP Hyperlink Policy Compliant!) -->
+        <button type="button" class="cta-btn secondary no-print" onclick="window.print()">
+          🖨️ MD-Punkte-Zusammenfassung sofort als PDF drucken (ohne E-Mail)
+        </button>
+
+        <div id="pflegeboxBanner" class="pnog-alert no-print"></div>
+
+        
+      </aside>
+    </div>
+  </main>
+
+  <footer class="disclaimer">
+    <strong>Rechtsstand &amp; Hinweis (§ 2 RDG):</strong> Berücksichtigt das Pflegeneuordnungsgesetz (PNOG, Bundestagsbeschluss vom 11.12.2026, Bundesratszustimmung vom 18.12.2026, Inkrafttreten 01.01.2027). Unverbindliche Orientierungshilfe zur Vorbereitung auf die Begutachtung; ersetzt keine Rechtsberatung im Einzelfall.
+  </footer>
+
+  <script>
+    const WEIGHTS = {
+      m1: [0, 2.5, 5.0, 7.5, 10.0],
+      m2: [0, 3.75, 7.5, 11.25, 15.0],
+      m3: [0, 3.75, 7.5, 11.25, 15.0],
+      m4: [0, 10.0, 20.0, 30.0, 40.0],
+      m5: [0, 5.0, 10.0, 15.0, 20.0],
+      m6: [0, 3.75, 7.5, 11.25, 15.0],
+    };
+    const PFLEGEGELD = { 0: 0, 1: 0, 2: 347, 3: 599, 4: 800, 5: 990 };
+    let currentProfile = 'child';
+
+    function setProfile(p) {
+      currentProfile = p;
+      document.getElementById('btnChild').classList.toggle('active', p === 'child');
+      document.getElementById('btnAdult').classList.toggle('active', p === 'adult');
+      recalc();
+    }
+
+    function fmtEur(n) {
+      return n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function recalc() {
+      const vals = [1,2,3,4,5,6].map(i => WEIGHTS['m'+i][+document.getElementById('m'+i).value]);
+      vals.forEach((v, idx) => { document.getElementById('w'+(idx+1)).textContent = v.toLocaleString('de-DE'); });
+
+      const total = vals[0] + Math.max(vals[1], vals[2]) + vals[3] + vals[4] + vals[5];
+      let pg = 0, nextTxt = '(ab 12,5 Pkt. = PG 1)';
+      if (total >= 90.0) { pg = 5; nextTxt = '(Höchster Pflegegrad)'; }
+      else if (total >= 70.0) { pg = 4; nextTxt = '(ab 90,0 Pkt. = PG 5)'; }
+      else if (total >= 47.5) { pg = 3; nextTxt = '(ab 70,0 Pkt. = PG 4)'; }
+      else if (total >= 27.0) { pg = 2; nextTxt = '(ab 47,5 Pkt. = PG 3)'; }
+      else if (total >= 12.5) { pg = 1; nextTxt = '(ab 27,0 Pkt. = PG 2)'; }
+
+      document.getElementById('pgTitle').textContent = pg === 0 ? 'Kein Pflegegrad' : 'Pflegegrad ' + pg;
+      document.getElementById('totalPts').textContent = total.toLocaleString('de-DE', { minimumFractionDigits: 2 });
+      document.getElementById('nextThreshold').textContent = nextTxt;
+
+      const isBestand = document.getElementById('antragStatus').value === 'bestand2026';
+      const pgMonth = PFLEGEGELD[pg];
+
+      // PNOG 01.01.2027: 393 EUR/quarter for PG 2-5; PG 1 gets 0 EUR if new 2027 entrant, or 393 EUR/quarter until 30.06.2028 if Bestand2026
+      let entlastungQ = 0;
+      let entlastungLabel = '0,00 €';
+      if (pg >= 2) {
+        entlastungQ = 393;
+        entlastungLabel = '393,00 € / Quartal';
+      } else if (pg === 1 && isBestand) {
+        entlastungQ = 393;
+        entlastungLabel = '393,00 € / Quartal (bis 30.06.2028)';
+      } else if (pg === 1) {
+        entlastungLabel = '0,00 € (entfällt für PG-1-Neufälle 2027)';
+      }
+
+      const jahresbetrag = pg >= 2 ? 3539 : 0;
+      const boxMonth = (pg >= 1 && currentProfile === 'child') ? 42 : 0;
+      const totalYr = (pgMonth * 12) + (entlastungQ * 4) + jahresbetrag + (boxMonth * 12);
+
+      document.getElementById('valPflegegeld').textContent = pg >= 2 ? fmtEur(pgMonth) + ' / Monat' : '0,00 €';
+      document.getElementById('valEntlastung').textContent = entlastungLabel;
+      const vhCap = { 2: '1.100 €', 3: '1.650 €', 4: '2.375 €', 5: '3.000 €' }[pg];
+      document.getElementById('valJahresbetrag').textContent = pg >= 2 ? `3.539,00 € / Jahr (Verhinderungspflege max. ${vhCap})` : '0,00 €';
+      document.getElementById('valPflegeboxRow').textContent = boxMonth > 0 ? '42,00 € / Monat (< 25 J.)' : '0,00 € (ab 25 J. entfallen)';
+      document.getElementById('valYearlyTotal').innerHTML = '<strong>' + fmtEur(totalYr) + ' / Jahr</strong>';
+
+      const banner = document.getElementById('pflegeboxBanner');
+      if (currentProfile === 'child' && pg >= 1) {
+        banner.className = 'pnog-alert no-print';
+        banner.innerHTML = `
+          <h3>✓ PNOG-Ausnahme unter 25 Jahren: +504 €/Jahr kostenlose Pflegebox</h3>
+          <p>Nach dem am 18.12.2026 beschlossenen PNOG bleibt der Anspruch auf kostenlose Pflegehilfsmittel zum Verbrauch (<strong>42,00 €/Monat</strong>, § 40 Abs. 1/2 SGB XI) für Kinder &amp; Jugendliche <strong>unter 25 Jahren ab Pflegegrad 1</strong> uneingeschränkt erhalten!</p>
+          `;
+      } else {
+        banner.className = 'pnog-alert muted-box no-print';
+        banner.innerHTML = `
+          <h3>ℹ️ PNOG-Neuregelung ab 01.01.2027 (ab 25 Jahren)</h3>
+          <p>Für Personen ab 25 Jahren entfällt ab 01.01.2027 die separate 42-€-Pauschale. Wichtig: Das 393-€-Quartalsbudget (PG 2–5) verfällt jeweils am Quartalsende ohne Übertrag — planen Sie Entlastungsleistungen rechtzeitig ein!</p>`;
+      }
+    }
+
+    
+
+    recalc();
+  </script>
+</body>
+</html>

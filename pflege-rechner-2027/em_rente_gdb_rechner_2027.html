@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EM-Rente &amp; GdB Selbstcheck-Rechner 2027 — Psychische Erkrankungen, Burnout &amp; ME/CFS</title>
+  <style>
+    :root {
+      --slate: #13293d;
+      --indigo: #1e4e8c;
+      --emerald: #0f766e;
+      --gold: #b45309;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #d9e1ec;
+      --text: #182230;
+      --muted: #5a6677;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--slate) 0%, #1d3f63 100%);
+      color: #fff;
+      padding: 26px 20px;
+      border-bottom: 4px solid #eab308;
+    }
+    .container { max-width: 940px; margin: 0 auto; padding: 0 16px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fef08a;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+    header p { font-size: 14px; color: #dbe7f5; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
+    @media (min-width: 860px) {
+      .grid { grid-template-columns: 1.3fr 1fr; align-items: start; }
+      .sticky-panel { position: sticky; top: 18px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(19, 41, 61, 0.05);
+    }
+    .card h2 { font-size: 16.5px; color: var(--slate); margin-bottom: 6px; }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .field-group { border-top: 1px solid var(--border); padding: 14px 0; }
+    .field-group:first-of-type { border-top: none; padding-top: 4px; }
+    .field-group label { display: block; font-weight: 700; font-size: 14px; color: var(--slate); margin-bottom: 4px; }
+    .hint { font-size: 12.3px; color: var(--muted); margin-bottom: 8px; }
+    select, input[type="number"] {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; background: #f8fafc;
+    }
+    .hero-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-box {
+      background: var(--slate);
+      color: #fff;
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .hero-box .lbl { font-size: 11.5px; color: #cbd5e1; }
+    .hero-box .val { font-size: 21px; font-weight: 900; color: #fef08a; margin: 4px 0; }
+    .benefit-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+    .benefit-table td { padding: 8.5px 5px; border-bottom: 1px solid var(--border); }
+    .benefit-table td:last-child { text-align: right; font-weight: 700; color: var(--slate); }
+    .info-box {
+      background: #f0fdf4;
+      border: 1.5px solid #16a34a;
+      border-radius: 10px;
+      padding: 13px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #14532d;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--emerald); color: #fff;
+      font-weight: 700; font-size: 13.5px; padding: 11px 14px; border: none; border-radius: 8px;
+      cursor: pointer; text-decoration: none; margin-top: 9px;
+    }
+    .cta-btn.secondary { background: var(--indigo); }
+    .cta-btn.upsell { background: var(--gold); }
+    details.opt-box { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 11px; font-size: 12.5px; }
+    details.opt-box summary { cursor: pointer; font-weight: 700; color: var(--slate); }
+    
+    .disclaimer { max-width: 940px; margin: 22px auto 0; padding: 0 16px; font-size: 11.3px; color: var(--muted); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Freies Begleit-Werkzeug • Rechtsstand 01.01.2027 (SGB VI / SGB IX / VersMedV • Bezugsgröße 4.130 €)</div>
+      <h1>EM-Rente, Hinzuverdienst 2027 &amp; GdB-Orientierungsrechner (Psychisch / ME-CFS)</h1>
+<div style="background:#fef9c3;border:1px solid #ca8a04;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9rem;color:#422006;"><strong>Hinweis zur Orientierung:</strong> Dieser Rechner liefert eine unverbindliche <strong>Grob-Einschätzung</strong> zu Erwerbsminderungsrente und GdB (Rechtsstand 01.01.2027; keine Rechtsberatung nach § 2 RDG). Maßgeblich bleiben der amtliche Bescheid der DRV bzw. des Versorgungsamtes.</div>
+      <p>Sofort nutzbar ohne Registrierung: Prüfen Sie Ihr tägliches Restleistungsvermögen (§ 43 SGB VI), die neuen 2027-Hinzuverdienstgrenzen (§ 96a SGB VI) sowie den GdB-Korridor nach VersMedV Teil B Nr. 3.7.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <h2>1. Leistungsfähigkeit &amp; Alltagsfunktion einschätzen</h2>
+        <p class="sub">Für die Deutsche Rentenversicherung zählt das <strong>dauerhafte tägliche Leistungsvermögen auf dem allgemeinen Arbeitsmarkt</strong> (5-Tage-Woche unter üblichen Bedingungen).</p>
+
+        <div class="field-group">
+          <label for="hoursCap">Realistische tägliche Belastbarkeit (inkl. Wegefähigkeit &amp; Pausenbedarf)</label>
+          <p class="hint">Wie viele Stunden pro Tag wären selbst bei leichter, reizarmer Tätigkeit ohne nachfolgenden Crash (PEM/Dekompensation) an 5 Tagen/Woche durchhaltbar?</p>
+          <select id="hoursCap" onchange="recalc()">
+            <option value="under3">Unter 3 Stunden täglich (schwere Erschöpfung / Dekompensation)</option>
+            <option value="3to6">3 bis unter 6 Stunden täglich (teilweise Belastbarkeit)</option>
+            <option value="6plus">6 Stunden und mehr täglich</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="partTimeMarket">Teilzeitarbeitsmarkt / Aktueller Arbeitsplatz</label>
+          <p class="hint">Ist ein leidensgerechter Teilzeitarbeitsplatz vorhanden (wichtig für die sog. „Arbeitsmarktrente“ bei 3 bis &lt; 6 Std.)?</p>
+          <select id="partTimeMarket" onchange="recalc()">
+            <option value="closed">Kein leidensgerechter Teilzeitarbeitsplatz vorhanden (verschlossener Teilzeitarbeitsmarkt)</option>
+            <option value="open">Leidensgerechter Teilzeitarbeitsplatz vorhanden</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="socialAdapt">Soziale Anpassungsschwierigkeiten (VersMedV Teil B Nr. 3.7)</label>
+          <p class="hint">Maßstab des Versorgungsamts für den Grad der Behinderung (GdB) bei Depression, Angst, PTBS, Burnout, Autismus &amp; ME/CFS:</p>
+          <select id="socialAdapt" onchange="recalc()">
+            <option value="mild">Leichtere Störungen ohne wesentliche soziale Einschränkung (GdB 10–20)</option>
+            <option value="mod_light">Stärker behindernde Störung mit wesentlicher Einschränkung der Erlebnis-/Gestaltungsfähigkeit (GdB 30–40)</option>
+            <option value="medium" selected>Schwere Störung mit mittelgradigen sozialen Anpassungsschwierigkeiten — Rückzug, Berufskrise (GdB 50–70)</option>
+            <option value="severe">Schwere Störung mit schweren sozialen Anpassungsschwierigkeiten / weitgehender Isolation (GdB 80–100)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="insuranceRule">Versicherungsrechtliche 3/5-Regel (§ 43 SGB VI)</label>
+          <p class="hint">Mindestens 5 Jahre Wartezeit UND mindestens 36 Monate Pflichtbeiträge in den letzten 60 Monaten vor Eintritt der Erwerbsminderung?</p>
+          <select id="insuranceRule" onchange="recalc()">
+            <option value="yes">Ja, 36 Pflichtbeitragsmonate in den letzten 5 Jahren erfüllt</option>
+            <option value="unsure">Unsicher / Lücken durch Krankengeld, ALG I oder Selbstständigkeit</option>
+          </select>
+        </div>
+      </section>
+
+      <aside class="card sticky-panel">
+        <div class="hero-dual">
+          <div class="hero-box">
+            <div class="lbl">DRV Renten-Einstufung</div>
+            <div class="val" id="emResult">Volle EM-Rente</div>
+            <div class="lbl" id="emSub">§ 43 Abs. 2 SGB VI</div>
+          </div>
+          <div class="hero-box">
+            <div class="lbl">VersMedV GdB-Korridor</div>
+            <div class="val" id="gdbResult">GdB 50 – 70</div>
+            <div class="lbl" id="gdbSub">Schwerbehindertenstatus</div>
+          </div>
+        </div>
+
+        <h2>2. Gesetzliche Eckwerte ab 01.01.2027</h2>
+        <table class="benefit-table">
+          <tbody>
+            <tr><td>Anrechnungsfreier Hinzuverdienst 2027</td><td id="valHinzu">21.682,50 € / Jahr</td></tr>
+            <tr><td>Zurechnungszeit bei Rentenbeginn 2027</td><td>66 Jahre &amp; 4 Monate</td></tr>
+            <tr><td>Steuer-Behindertenpauschbetrag (§ 33b EStG)</td><td id="valTax">1.140 € – 1.780 € / Jahr</td></tr>
+            <tr><td>Besonderer Kündigungsschutz / Zusatzurlaub</td><td id="valRights">Ja (+5 Urlaubstage ab GdB 50)</td></tr>
+          </tbody>
+        </table>
+
+        <div id="actionAdvice" class="info-box"></div>
+
+        <!-- 100% UNGATED INSTANT PDF PRINT -->
+        <button type="button" class="cta-btn secondary no-print" onclick="window.print()">
+          🖨️ DRV- &amp; GdB-Auswertung sofort als PDF speichern (ohne E-Mail)
+        </button>
+
+        
+
+        
+      </aside>
+    </div>
+  </main>
+
+  <footer class="disclaimer">
+    <strong>Rechtsstand 01.01.2027 (§ 2 RDG):</strong> Bezugsgröße 2027 = 4.130 €/Monat (49.560 €/Jahr); Hinzuverdienstgrenze § 96a SGB VI = 21.682,50 € (voll) bzw. 43.365,00 € Mindestgrenze (teilweise); Zurechnungszeit § 253a SGB VI = 66 Jahre 4 Monate. Unverbindliche Orientierungshilfe zur Vorbereitung auf Begutachtungen; ersetzt keine Rechtsberatung durch VdK, SoVD oder Fachanwälte.
+  </footer>
+
+  <script>
+    function recalc() {
+      const hrs = document.getElementById('hoursCap').value;
+      const mkt = document.getElementById('partTimeMarket').value;
+      const soc = document.getElementById('socialAdapt').value;
+      const ins = document.getElementById('insuranceRule').value;
+
+      let emTxt = 'Kein EM-Anspruch', emSub = '≥ 6 Std./Tag leistungsfähig', hinzu = 'Unbegrenzt';
+      if (hrs === 'under3') {
+        emTxt = 'Volle EM-Rente';
+        emSub = '< 3 Std./Tag (§ 43 Abs. 2 SGB VI)';
+        hinzu = '21.682,50 € / Jahr';
+      } else if (hrs === '3to6' && mkt === 'closed') {
+        emTxt = 'Volle Arbeitsmarktrente';
+        emSub = '3–6 Std. + Teilzeitmarkt verschlossen';
+        hinzu = '21.682,50 € / Jahr';
+      } else if (hrs === '3to6') {
+        emTxt = 'Teilweise EM-Rente';
+        emSub = '3 bis < 6 Std./Tag (§ 43 Abs. 1)';
+        hinzu = 'mind. 43.365,00 € / Jahr';
+      }
+
+      let gdbTxt = 'GdB 10 – 20', gdbSub = 'Kein Ausweis', tax = '0 € (erst ab GdB 20: 384 €)', rights = 'Nein';
+      if (soc === 'mild') {
+        gdbTxt = 'GdB 10 – 20'; gdbSub = 'Leichte Einschränkung'; tax = 'bis 384 € / Jahr (ab GdB 20)'; rights = 'Nein';
+      } else if (soc === 'mod_light') {
+        gdbTxt = 'GdB 30 – 40'; gdbSub = 'Gleichstellung möglich!'; tax = '620 € – 860 € / Jahr'; rights = 'Kündigungsschutz via Gleichstellung (BA)';
+      } else if (soc === 'medium') {
+        gdbTxt = 'GdB 50 – 70'; gdbSub = 'Schwerbehindertenausweis'; tax = '1.140 € – 1.780 € / Jahr'; rights = 'Ja (+5 Urlaubstage & Kündigungsschutz)';
+      } else {
+        gdbTxt = 'GdB 80 – 100'; gdbSub = 'Schwerbehinderung (Merkzeichen prüfen)'; tax = '2.120 € – 2.840 € / Jahr'; rights = 'Ja (+5 Urlaubstage & vorzeitige Altersrente)';
+      }
+
+      document.getElementById('emResult').textContent = emTxt;
+      document.getElementById('emSub').textContent = emSub;
+      document.getElementById('gdbResult').textContent = gdbTxt;
+      document.getElementById('gdbSub').textContent = gdbSub;
+      document.getElementById('valHinzu').textContent = hinzu;
+      document.getElementById('valTax').textContent = tax;
+      document.getElementById('valRights').textContent = rights;
+
+      let adv = '<strong>Wichtig für das psychiatrische DRV-Gutachten:</strong> Beschreiben Sie niemals einen „guten Ausnahmetag“, sondern die Folgekosten der Belastung (Crash/Erschöpfung am Folgetag, Konzentrationsabbrüche nach 45 Minuten, Rückzug).';
+      if (ins === 'unsure') {
+        adv += '<br/><br/><strong>⚠️ Achtung 3/5-Regel:</strong> Fordern Sie sofort einen aktuellen <em>Versicherungsverlauf</em> bei der DRV an — Zeiten von Krankengeld, ALG I oder Kindererziehung halten die Anwartschaft oft aufrecht!';
+      }
+      document.getElementById('actionAdvice').innerHTML = adv;
+    }
+
+    
+
+    recalc();
+  </script>
+</body>
+</html>
