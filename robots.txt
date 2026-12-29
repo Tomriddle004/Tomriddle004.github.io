@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tomriddle004.github.io/pflege-rechner-2027/sitemap.xml
