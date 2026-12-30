@@ -134,7 +134,7 @@
     <div class="container">
       <div class="badge">Freies Begleit-Werkzeug • Pflegeneuordnungsgesetz (PNOG: Bundestag 11.12.2026 / Bundesrat 18.12.2026)</div>
       <h1>Interaktiver SGB-XI Pflegegrad-Punkterechner 2027 (Kinder ADHS/ASS &amp; Angehörige)</h1>
-<div style="background:#fef9c3;border:1px solid #ca8a04;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9rem;color:#422006;"><strong>Hinweis zur Orientierung:</strong> Dieser Rechner liefert eine unverbindliche <strong>Grob-Einschätzung</strong> auf Basis vereinfachter Modul-Auswahlen (die amtliche MD-Begutachtung bewertet alle 64 Einzelkriterien nach den Begutachtungs-Richtlinien inkl. altersabhängigem Vergleich). Beim <strong>Überbrückungsbetrag (§ 39 / § 39b SGB XI ab 01.01.2027, 3.539 €/Jahr)</strong> ist die häusliche Verhinderungspflege je nach Pflegegrad gedeckelt (PG 2: 1.100 €, PG 3: 1.650 €, PG 4: 2.375 €, PG 5: 3.000 €); der Restbetrag steht für Kurzzeitpflege/Akuthilfe zur Verfügung.</div>
+<div style="background:#fef9c3;border:1px solid #ca8a04;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9rem;color:#422006;"><strong>Hinweis zur Orientierung:</strong> Dieser Rechner liefert eine unverbindliche <strong>Grob-Einschätzung</strong> auf Basis vereinfachter Modul-Auswahlen (die amtliche MD-Begutachtung bewertet alle 64 Einzelkriterien nach den Begutachtungs-Richtlinien inkl. altersabhängigem Vergleich). Beim <strong>Überbrückungsbetrag (§ 39 / § 39b SGB XI ab 01.01.2027, 3.539 €/Jahr)</strong> ist die häusliche Verhinderungspflege je nach Pflegegrad gedeckelt (PG 2: 1.100 €, PG 3: 1.650 €, PG 4: 2.375 €, PG 5: 3.000 €); der Restbetrag steht für Kurzzeitpflege/Akuthilfe zur Verfügung. <strong>Neue Schwellenwerte ab 01.01.2027 (§ 15 Abs. 3 SGB XI / PNOG):</strong> PG 1 ab 15 | PG 2 ab 30 | PG 3 ab 50 | PG 4 ab 70 | PG 5 ab 90 Punkte (Bestandsschutz für bereits bis 31.12.2026 festgestellte Pflegegrade nach § 142b Abs. 2 SGB XI).</div>
       <p>Sofort nutzbar ohne Registrierung: Berechnen Sie alle 6 Begutachtungsmodule nach Anlage 2 zu § 15 SGB XI — inklusive neuer PNOG-Rechtslage ab 01.01.2027 und direktem PDF-Druck für Ihren MD-Termin.</p>
     </div>
   </header>
@@ -168,42 +168,42 @@
           <div class="mod-header"><span class="mod-title">Modul 1: Mobilität</span><span class="mod-weight">10 % • <strong id="w1">2,5</strong> Pkt.</span></div>
           <p class="mod-hint">Positionswechsel, Treppensteigen, motorische Unruhe, Koordinationsprobleme.</p>
           <input type="range" id="m1" min="0" max="4" step="1" value="1" oninput="recalc()" />
-          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+          <div class="scale-labels"><span>0 (0–1 EP)</span><span>1 (2–3 EP)</span><span>2 (4–6 EP)</span><span>3 (7–9 EP)</span><span>4 (10–15 EP)</span></div>
         </div>
 
         <div class="module-box">
           <div class="mod-header"><span class="mod-title">Modul 2: Kognitive &amp; kommunikative Fähigkeiten</span><span class="mod-weight">M2/M3 Max 15 % • <strong id="w2">7,5</strong> Pkt.</span></div>
           <p class="mod-hint">Gefahren im Alltag/Straßenverkehr erkennen, mehrschrittige Handlungen planen, Reize filtern.</p>
           <input type="range" id="m2" min="0" max="4" step="1" value="2" oninput="recalc()" />
-          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+          <div class="scale-labels"><span>0 (0–1 EP)</span><span>1 (2–5 EP)</span><span>2 (6–10 EP)</span><span>3 (11–16 EP)</span><span>4 (17–33 EP)</span></div>
         </div>
 
         <div class="module-box">
           <div class="mod-header"><span class="mod-title">Modul 3: Verhaltensweisen &amp; psychische Problemlagen</span><span class="mod-weight">Kernmodul ADHS/ASS • <strong id="w3">15,0</strong> Pkt.</span></div>
           <p class="mod-hint">Nächtliche Unruhe, Meltdowns/Overloads, Abwehr beim Zähneputzen/Waschen, Übergangsängste, Impulsdurchbrüche.</p>
           <input type="range" id="m3" min="0" max="4" step="1" value="4" oninput="recalc()" />
-          <div class="scale-labels"><span>0 Selten/Nie</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Häufig</span><span>4 Täglich</span></div>
+          <div class="scale-labels"><span>0 (0 EP)</span><span>1 (1–2 EP)</span><span>2 (3–4 EP)</span><span>3 (5–6 EP)</span><span>4 (7–65 EP)</span></div>
         </div>
 
         <div class="module-box">
           <div class="mod-header"><span class="mod-title">Modul 4: Selbstversorgung</span><span class="mod-weight">40 % • <strong id="w4">20,0</strong> Pkt.</span></div>
           <p class="mod-hint">Ständige Einzelschritt-Anleitung beim Waschen, Ankleiden, Essen/Trinken (selektives Essverhalten), WC-Hygiene.</p>
           <input type="range" id="m4" min="0" max="4" step="1" value="2" oninput="recalc()" />
-          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+          <div class="scale-labels"><span>0 (0–3 EP)</span><span>1 (4–9 EP)</span><span>2 (10–24 EP)</span><span>3 (25–39 EP)</span><span>4 (40–54 EP)</span></div>
         </div>
 
         <div class="module-box">
           <div class="mod-header"><span class="mod-title">Modul 5: Krankheits- &amp; therapiebedingte Anforderungen</span><span class="mod-weight">20 % • <strong id="w5">10,0</strong> Pkt.</span></div>
           <p class="mod-hint">Fahrten &amp; Begleitung zu Ergotherapie, Logopädie, Autismus-Zentrum, KJP sowie Medikamentengabe.</p>
           <input type="range" id="m5" min="0" max="4" step="1" value="2" oninput="recalc()" />
-          <div class="scale-labels"><span>0 Keine</span><span>1 Gering</span><span>2 Mehrmals/Wo.</span><span>3 Täglich</span><span>4 Intensiv</span></div>
+          <div class="scale-labels"><span>0 (0 EP)</span><span>1 (1 EP)</span><span>2 (2–3 EP)</span><span>3 (4–5 EP)</span><span>4 (6–15 EP)</span></div>
         </div>
 
         <div class="module-box">
           <div class="mod-header"><span class="mod-title">Modul 6: Gestaltung des Alltagslebens &amp; soziale Kontakte</span><span class="mod-weight">15 % • <strong id="w6">11,25</strong> Pkt.</span></div>
           <p class="mod-hint">Elterliche Tagesstrukturierung, Schutz vor sensorischer Überlastung, Begleitung sozialer Konflikte.</p>
           <input type="range" id="m6" min="0" max="4" step="1" value="3" oninput="recalc()" />
-          <div class="scale-labels"><span>0 Selbstständig</span><span>1 Gering</span><span>2 Erheblich</span><span>3 Schwer</span><span>4 Schwerst</span></div>
+          <div class="scale-labels"><span>0 (0–1 EP)</span><span>1 (2–3 EP)</span><span>2 (4–6 EP)</span><span>3 (7–11 EP)</span><span>4 (12–18 EP)</span></div>
         </div>
       </section>
 
@@ -269,12 +269,12 @@
       vals.forEach((v, idx) => { document.getElementById('w'+(idx+1)).textContent = v.toLocaleString('de-DE'); });
 
       const total = vals[0] + Math.max(vals[1], vals[2]) + vals[3] + vals[4] + vals[5];
-      let pg = 0, nextTxt = '(ab 12,5 Pkt. = PG 1)';
+      let pg = 0, nextTxt = '(ab 15,0 Pkt. = PG 1)';
       if (total >= 90.0) { pg = 5; nextTxt = '(Höchster Pflegegrad)'; }
       else if (total >= 70.0) { pg = 4; nextTxt = '(ab 90,0 Pkt. = PG 5)'; }
-      else if (total >= 47.5) { pg = 3; nextTxt = '(ab 70,0 Pkt. = PG 4)'; }
-      else if (total >= 27.0) { pg = 2; nextTxt = '(ab 47,5 Pkt. = PG 3)'; }
-      else if (total >= 12.5) { pg = 1; nextTxt = '(ab 27,0 Pkt. = PG 2)'; }
+      else if (total >= 50.0) { pg = 3; nextTxt = '(ab 70,0 Pkt. = PG 4)'; }
+      else if (total >= 30.0) { pg = 2; nextTxt = '(ab 50,0 Pkt. = PG 3)'; }
+      else if (total >= 15.0) { pg = 1; nextTxt = '(ab 30,0 Pkt. = PG 2)'; }
 
       document.getElementById('pgTitle').textContent = pg === 0 ? 'Kein Pflegegrad' : 'Pflegegrad ' + pg;
       document.getElementById('totalPts').textContent = total.toLocaleString('de-DE', { minimumFractionDigits: 2 });
